@@ -12,6 +12,8 @@ class Window:
             None,
             None
         )
+        self.width = width
+        self.height = height
 
         if not self.window:
             glfw.terminate()
@@ -21,6 +23,9 @@ class Window:
 
     def should_close(self):
         return glfw.window_should_close(self.window)
+
+    def get_size(self):
+        return glfw.get_framebuffer_size(self.window)
 
     def update(self):
         glfw.poll_events()

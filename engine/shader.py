@@ -1,3 +1,5 @@
+import numpy as np
+
 from OpenGL.GL import *
 
 class Shader:
@@ -48,3 +50,40 @@ class Shader:
             raise Exception(f"Shader linking failed: {error}")
 
         return program
+
+    def set_uniform(self, name, value):
+        location = glGetUniformLocation(self.program, name)
+
+        if location == -1:
+            raise Exception(f"Uniform '{name}' not found")
+
+        if isinstance(value, float):
+            glUniform1f(location, value)
+
+        elif isinstance(value, int):
+            glUniform1i(location, value)
+
+        elif isinstance(value, (tuple, list)):
+            if len(value) == 2:
+                glUniform2f(location, *value)
+
+            elif len(value) == 3:
+                glUniform3f(location, *value)
+
+            elif len(value) == 4:
+                glUniform4f(location, *value)
+
+            else:
+                raise ValueError("Unsupported uniform vector size")
+
+        elif isinstance(value, np.ndarray):
+            if value.shape == (4, 4):
+                glUniformMatrix4fv(
+                    location,
+                    1,
+                    GL_TRUE,
+                    value
+                )
+                
+        else:
+            raise TypeError(f"Unsupported uniform type: {type(value)}")
