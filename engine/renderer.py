@@ -4,6 +4,7 @@ import ctypes
 import numpy as np
 
 from engine.shader import Shader
+from engine.camera import Camera
 from OpenGL.GL import *
 
 class Renderer:
@@ -59,12 +60,14 @@ class Renderer:
             20, 21, 22, 22, 23, 20  # bottom
         ], dtype=np.uint32)
         self.model_matrix = np.identity(4, dtype=np.float32)
-        self.rotation = 0.0
-        self.rotation_x = 0.0
+        self.rotation = 0
+        self.rotation_x = 0
 
-        self.fov = 70.0
+        self.fov = 70
         self.near = 0.1
-        self.far = 100.0
+        self.far = 100
+
+        self.camera = Camera()
 
         glEnable(GL_DEPTH_TEST)
 
@@ -124,8 +127,11 @@ class Renderer:
             [0, 0, -1, 0]
         ], dtype=np.float32)
 
-    def render(self):
+    def render(self, dt):
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+
+        self.camera.handle_input(self.window.window, dt)
+        self.camera.handle_mouse(self.window.window)
 
         self.rotation += 0.003
         self.rotation_x += 0.0015
@@ -150,13 +156,13 @@ class Renderer:
         ], dtype=np.float32)
 
         self.model_matrix = rotation_x @ rotation_y
-        self.model_matrix[2, 3] = -6.0
+        self.model_matrix[2, 3] = -3
 
         glUseProgram(self.shader.program)
         self.shader.set_uniform("model", self.model_matrix)
         self.shader.set_uniform(
             "object_colour",
-            (1.0, 0.2, 0.2, 1.0)
+            (1, 1, 1, 1)
         )
 
         glBindVertexArray(self.VAO)
@@ -173,5 +179,8 @@ class Renderer:
             )
 
             self.shader.set_uniform("projection", projection)
+
+            view = self.camera.get_view_matrix()
+            self.shader.set_uniform("view", view)
 
         glDrawElements(GL_TRIANGLES, len(self.indices), GL_UNSIGNED_INT, None)
