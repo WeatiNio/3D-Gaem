@@ -2,10 +2,10 @@ import time
 import math
 import glfw
 
-from engine.model_loader import load_model
+from engine.scene.model_loader import load_model
+from engine.core.window import Window
+from engine.core.renderer import Renderer
 from collections import deque
-from engine.window import Window
-from engine.renderer import Renderer
 from OpenGL.GL import *
 
 window = Window(800, 600, "3D Gaem | Loading...")

@@ -3,7 +3,7 @@ import glfw
 import ctypes
 import numpy as np
 
-from engine.shader import Shader
+from engine.graphics.shader import Shader
 from engine.camera import Camera
 from OpenGL.GL import *
 

@@ -1,4 +1,4 @@
-from engine.game_object import GameObject
+from engine.scene.game_object import GameObject
 
 class Scene:
     def __init__(self):
