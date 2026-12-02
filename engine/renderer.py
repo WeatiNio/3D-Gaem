@@ -69,6 +69,8 @@ class Renderer:
 
         self.camera = Camera()
 
+        self.meshes = []
+
         glEnable(GL_DEPTH_TEST)
 
         self.VAO = glGenVertexArrays(1)
@@ -165,8 +167,6 @@ class Renderer:
             (1, 1, 1, 1)
         )
 
-        glBindVertexArray(self.VAO)
-
         width, height = glfw.get_framebuffer_size(self.window.window)
         if height > 0:
             aspect = width / height
@@ -183,4 +183,6 @@ class Renderer:
             view = self.camera.get_view_matrix()
             self.shader.set_uniform("view", view)
 
-        glDrawElements(GL_TRIANGLES, len(self.indices), GL_UNSIGNED_INT, None)
+        for mesh in self.meshes:
+            self.shader.set_uniform("model", mesh.transform)
+            mesh.draw()

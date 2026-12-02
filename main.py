@@ -2,6 +2,7 @@ import time
 import math
 import glfw
 
+from engine.model_loader import load_model
 from collections import deque
 from engine.window import Window
 from engine.renderer import Renderer
@@ -9,6 +10,12 @@ from OpenGL.GL import *
 
 window = Window(800, 600, "3D Gaem | Loading...")
 renderer = Renderer(window)
+
+renderer.meshes = load_model("scenes/test-scene.fbx")
+
+for mesh in renderer.meshes:
+    mesh.upload()
+
 fps = 0
 
 last_frame = time.perf_counter()
